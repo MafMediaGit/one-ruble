@@ -196,6 +196,96 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+    .banks-title {
+      margin: 24px 0 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .banks { display: grid; gap: 8px; }
+    .bank-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid rgba(152, 162, 179, 0.35);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .bank-btn:hover {
+      border-color: var(--accent);
+      background: rgba(0, 91, 255, 0.04);
+    }
+    .bank-btn:active { transform: scale(0.99); }
+    .bank-icon {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .bank-text { flex: 1; min-width: 0; }
+    .bank-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .bank-text small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .bank-arrow { color: var(--muted); font-size: 16px; }
+    .bank-hint {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 91, 255, 0.06);
+      text-align: left;
+    }
+    .bank-hint p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .bank-hint-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bank-hint-actions a,
+    .bank-hint-actions button {
+      padding: 8px 12px;
+      border: 1px solid rgba(152, 162, 179, 0.35);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .bank-hint-actions a:hover,
+    .bank-hint-actions button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     .hidden { display: none; }
     .note {
       font-size: 13px;
@@ -227,8 +317,21 @@
       <div class="number" id="phoneDisplay"></div>
       <div class="bank" id="bankName"></div>
       <button class="pay" id="copyBtn" type="button">Скопировать номер</button>
+
+      <div class="banks-block">
+        <p class="banks-title">Открыть в приложении банка</p>
+        <div class="banks" id="banks"></div>
+        <div class="bank-hint hidden" id="bankHint" role="status" aria-live="polite">
+          <p id="bankHintText"></p>
+          <div class="bank-hint-actions">
+            <a id="bankFallbackLink" href="#" target="_blank" rel="noopener">Открыть сайт банка</a>
+            <button id="bankCopyBtn" type="button">Скопировать номер</button>
+          </div>
+        </div>
+      </div>
+
       <ol class="steps">
-        <li>Открой приложение своего банка</li>
+        <li>Нажми кнопку банка выше или открой приложение вручную</li>
         <li>Выбери «СБП» → «Перевод по номеру телефона»</li>
         <li>Вставь номер и отправь 1 ₽</li>
       </ol>
@@ -276,6 +379,11 @@
     const copyBtn = document.getElementById("copyBtn");
     const setupNote = document.getElementById("setupNote");
     const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const banksEl = document.getElementById("banks");
+    const bankHint = document.getElementById("bankHint");
+    const bankHintText = document.getElementById("bankHintText");
+    const bankFallbackLink = document.getElementById("bankFallbackLink");
+    const bankCopyBtn = document.getElementById("bankCopyBtn");
 
     function formatPhone(raw) {
       const digits = raw.replace(/\D/g, "");
@@ -306,6 +414,162 @@
       button._flashTimer = setTimeout(() => { button.textContent = button.dataset.label; }, 2000);
     }
 
+    const digits = PHONE.replace(/\D/g, "");
+    const phonePlus = "+" + digits;
+    const sberUrl = "https://www.sberbank.com/sms/pbpn?requisiteNumber=" + digits;
+    const tbankWebUrl = "https://www.tbank.ru/mybank/payments/persons/phone/?predefined=" + encodeURIComponent(JSON.stringify({ moneyAmount: "1", phone: phonePlus })) + "&requiredParams=" + encodeURIComponent(JSON.stringify(["accountId"]));
+    const tbankPath = "Main/PayByMobileNumber?numberPhone=" + encodeURIComponent(phonePlus) + "&amount=1&workflowType=SBPTransfer&bankMemberId=100000000273";
+    const alfaWebUrl = "https://web.alfabank.ru/transfers/phone";
+    const vtbWebUrl = "https://online.vtb.ru/";
+    const ozonWebUrl = "https://finance.ozon.ru/";
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isMobile = isAndroid || isIOS;
+
+    const BANK_HINTS = {
+      sber: "Открываем СберБанк Онлайн — номер получателя уже в ссылке, останется проверить сумму 1 ₽. Если приложение не открылось, открой сайт банка.",
+      tbank: "Открываем Т-Банк — номер, сумма 1 ₽ и Ozon Банк должны подставиться сами. Если нет, открой сайт банка.",
+      alfa: "Номер скопирован. Открываем Альфа-Банк — вставь номер в «СБП → Перевод по номеру телефона». Если приложение не открылось, открой сайт банка.",
+      vtb: "Номер скопирован. Открываем ВТБ Онлайн — вставь номер в «СБП → Перевод по номеру телефона». Если приложение не открылось, открой сайт банка.",
+      ozon: "Номер скопирован. Открываем Ozon Банк — вставь номер в «СБП → Перевод по номеру телефона». Если приложение не открылось, открой сайт банка."
+    };
+
+    const BANKS = [
+      {
+        id: "sber",
+        name: "Сбер",
+        note: "номер получателя",
+        letter: "С",
+        bg: "#21a038",
+        fg: "#ffffff",
+        androidUrl: sberUrl,
+        iosUrl: sberUrl,
+        iosDirect: true,
+        webUrl: sberUrl,
+        copy: false
+      },
+      {
+        id: "tbank",
+        name: "Т-Банк",
+        note: "номер, сумма 1 ₽ и Ozon Банк",
+        letter: "Т",
+        bg: "#ffdd2d",
+        fg: "#101828",
+        androidUrl: "intent://" + tbankPath + "#Intent;scheme=tbank;package=com.idamob.tinkoff.android;S.browser_fallback_url=" + encodeURIComponent(tbankWebUrl) + ";end",
+        iosUrl: "tbank://" + tbankPath,
+        webUrl: tbankWebUrl,
+        copy: false
+      },
+      {
+        id: "alfa",
+        name: "Альфа-Банк",
+        note: "номер скопируем — вставьте в приложении",
+        letter: "А",
+        bg: "#ef3124",
+        fg: "#ffffff",
+        androidUrl: "intent://open#Intent;scheme=alfabank;package=ru.alfabank.mobile.android;S.browser_fallback_url=" + encodeURIComponent(alfaWebUrl) + ";end",
+        iosUrl: "alfabank://",
+        webUrl: alfaWebUrl,
+        copy: true
+      },
+      {
+        id: "vtb",
+        name: "ВТБ",
+        note: "номер скопируем — вставьте в приложении",
+        letter: "В",
+        bg: "#009fdf",
+        fg: "#ffffff",
+        androidUrl: "intent://#Intent;package=ru.vtb24.mobilebanking.android;launchFlags=0x10000000;S.browser_fallback_url=" + encodeURIComponent(vtbWebUrl) + ";end",
+        iosUrl: vtbWebUrl,
+        iosDirect: true,
+        webUrl: vtbWebUrl,
+        copy: true
+      },
+      {
+        id: "ozon",
+        name: "Ozon Банк",
+        note: "номер скопируем — вставьте в приложении",
+        letter: "O",
+        bg: "#005bff",
+        fg: "#ffffff",
+        androidUrl: "intent://open#Intent;scheme=ozonbank;package=ru.ozon.fintech.finance;S.browser_fallback_url=" + encodeURIComponent(ozonWebUrl) + ";end",
+        iosUrl: "ozonbank://",
+        webUrl: ozonWebUrl,
+        copy: true
+      }
+    ];
+
+    let appFallbackTimer = null;
+
+    function openSchemeWithFallback(appUrl, webUrl) {
+      if (appFallbackTimer) clearTimeout(appFallbackTimer);
+      let leftPage = false;
+      let timer = null;
+      const cleanup = () => {
+        window.removeEventListener("blur", onLeave);
+        window.removeEventListener("pagehide", onLeave);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
+      const onLeave = () => {
+        leftPage = true;
+        if (timer) clearTimeout(timer);
+        cleanup();
+      };
+      const onVisibility = () => {
+        if (document.hidden) onLeave();
+      };
+      window.addEventListener("blur", onLeave);
+      window.addEventListener("pagehide", onLeave);
+      document.addEventListener("visibilitychange", onVisibility);
+      timer = setTimeout(() => {
+        cleanup();
+        if (!leftPage && document.visibilityState === "visible") {
+          window.location.href = webUrl;
+        }
+      }, 2200);
+      appFallbackTimer = timer;
+      window.location.href = appUrl;
+    }
+
+    function openBank(bank) {
+      bankHint.classList.remove("hidden");
+      bankFallbackLink.href = bank.webUrl;
+      if (bank.copy) copyText(PHONE);
+      if (!isMobile) {
+        bankHintText.textContent = bank.copy
+          ? "Открываем сайт банка в новой вкладке, номер уже скопирован. Если вкладка не открылась, нажми «Открыть сайт банка»."
+          : "Открываем сайт банка в новой вкладке. Если вкладка не открылась, нажми «Открыть сайт банка».";
+        window.open(bank.webUrl, "_blank", "noopener");
+        return;
+      }
+      bankHintText.textContent = BANK_HINTS[bank.id];
+      if (isAndroid) {
+        window.location.href = bank.androidUrl;
+      } else if (bank.iosDirect) {
+        window.location.href = bank.iosUrl;
+      } else if (bank.iosUrl) {
+        openSchemeWithFallback(bank.iosUrl, bank.webUrl);
+      } else {
+        window.location.href = bank.webUrl;
+      }
+    }
+
+    function setupBanks() {
+      BANKS.forEach((bank) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bank-btn";
+        btn.dataset.bank = bank.id;
+        btn.innerHTML = '<span class="bank-icon" style="background:' + bank.bg + ';color:' + bank.fg + '">' + bank.letter + '</span><span class="bank-text"><strong>' + bank.name + '</strong><small>' + bank.note + '</small></span><span class="bank-arrow" aria-hidden="true">→</span>';
+        btn.addEventListener("click", () => openBank(bank));
+        banksEl.appendChild(btn);
+      });
+      bankCopyBtn.addEventListener("click", async () => {
+        await copyText(PHONE);
+        flashLabel(bankCopyBtn, "Номер скопирован");
+      });
+    }
+
     if (PAYMENT_LINK) {
       pay.href = PAYMENT_LINK;
       pay.classList.remove("hidden");
@@ -322,6 +586,8 @@
     } else {
       setupNote.classList.remove("hidden");
     }
+
+    setupBanks();
 
     const shareUrl = location.href;
     document.getElementById("shareTg").href = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent(SHARE_TEXT);
