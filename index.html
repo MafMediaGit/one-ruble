@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Перевести 1 ₽</title>
+  <title>Скинься по рублю — 1 ₽</title>
+  <meta name="description" content="Скинься по рублю: перевод 1 ₽ по СБП за 10 секунд.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mafmediagit.github.io/one-ruble/">
+  <meta property="og:title" content="Скинься по рублю — 1 ₽">
+  <meta property="og:description" content="Перевод по СБП за 10 секунд: 1 ₽, и миссия выполнена.">
+  <meta property="og:image" content="https://mafmediagit.github.io/one-ruble/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23005bff'/%3E%3Ctext x='50' y='74' font-size='66' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%BD%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light dark;
@@ -124,6 +135,38 @@
       padding-left: 20px;
     }
     .steps li { margin-bottom: 6px; }
+    .share {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(152, 162, 179, 0.25);
+    }
+    .share-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .share-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(152, 162, 179, 0.35);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .share-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     .hidden { display: none; }
     .note {
       font-size: 13px;
@@ -162,6 +205,16 @@
       </ol>
     </div>
 
+    <div class="share">
+      <p class="share-title">Помоги собрать рубль — поделись ссылкой:</p>
+      <div class="share-row">
+        <button class="share-btn" id="copyLinkBtn" type="button">Скопировать ссылку</button>
+        <a class="share-btn" id="shareTg" href="#" target="_blank" rel="noopener">Telegram</a>
+        <a class="share-btn" id="shareWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="share-btn" id="shareVk" href="#" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+
     <p class="note hidden" id="setupNote">Реквизиты для перевода пока не добавлены. Владелец сайта должен указать их в <code>PAYMENT_LINK</code> или <code>PHONE</code> в файле <code>index.html</code>.</p>
   </main>
 
@@ -169,6 +222,7 @@
     const PAYMENT_LINK = "";
     const PHONE = "+79930774661";
     const BANK = "Ozon Банк";
+    const SHARE_TEXT = "Скинься по рублю — 1 ₽ по СБП";
 
     const pay = document.getElementById("pay");
     const qrBlock = document.getElementById("qrBlock");
@@ -178,6 +232,7 @@
     const bankName = document.getElementById("bankName");
     const copyBtn = document.getElementById("copyBtn");
     const setupNote = document.getElementById("setupNote");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
 
     function formatPhone(raw) {
       const digits = raw.replace(/\D/g, "");
@@ -186,12 +241,12 @@
       return "+7 " + local.slice(1, 4) + " " + local.slice(4, 7) + "-" + local.slice(7, 9) + "-" + local.slice(9, 11);
     }
 
-    async function copyPhone() {
+    async function copyText(text) {
       try {
-        await navigator.clipboard.writeText(PHONE);
+        await navigator.clipboard.writeText(text);
       } catch (e) {
         const area = document.createElement("textarea");
-        area.value = PHONE;
+        area.value = text;
         area.style.position = "fixed";
         area.style.opacity = "0";
         document.body.appendChild(area);
@@ -199,8 +254,13 @@
         document.execCommand("copy");
         area.remove();
       }
-      copyBtn.textContent = "Номер скопирован";
-      setTimeout(() => { copyBtn.textContent = "Скопировать номер"; }, 2000);
+    }
+
+    function flashLabel(button, label) {
+      if (!button.dataset.label) button.dataset.label = button.textContent;
+      button.textContent = label;
+      clearTimeout(button._flashTimer);
+      button._flashTimer = setTimeout(() => { button.textContent = button.dataset.label; }, 2000);
     }
 
     if (PAYMENT_LINK) {
@@ -211,11 +271,24 @@
     } else if (PHONE) {
       phoneDisplay.textContent = formatPhone(PHONE);
       bankName.textContent = BANK + " · СБП";
-      copyBtn.addEventListener("click", copyPhone);
+      copyBtn.addEventListener("click", async () => {
+        await copyText(PHONE);
+        flashLabel(copyBtn, "Номер скопирован");
+      });
       phoneBlock.classList.remove("hidden");
     } else {
       setupNote.classList.remove("hidden");
     }
+
+    const shareUrl = location.href;
+    document.getElementById("shareTg").href = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent(SHARE_TEXT);
+    document.getElementById("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT + " " + shareUrl);
+    document.getElementById("shareVk").href = "https://vk.com/share.php?url=" + encodeURIComponent(shareUrl) + "&title=" + encodeURIComponent(SHARE_TEXT);
+
+    copyLinkBtn.addEventListener("click", async () => {
+      await copyText(shareUrl);
+      flashLabel(copyLinkBtn, "Ссылка скопирована");
+    });
   </script>
 </body>
 </html>
