@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гайд «Как заработать 1 ₽» — купить за 1 ₽</title>
+  <meta name="description" content="Цифровой гайд: 12 способов заработать 1 рубль, которые реально работают. Цена — 1 ₽ по СБП.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mafmediagit.github.io/one-ruble/product.html">
+  <meta property="og:title" content="Гайд «Как заработать 1 ₽»">
+  <meta property="og:description" content="12 честных способов заработать рубль. Цена — ровно 1 ₽.">
+  <meta property="og:image" content="https://mafmediagit.github.io/one-ruble/product-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23005bff'/%3E%3Ctext x='50' y='74' font-size='66' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%BD%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #101828;
+      --muted: #667085;
+      --accent: #005bff;
+      --accent-hover: #0047c7;
+      --shadow: 0 20px 60px rgba(16, 24, 40, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f19;
+        --card: #131a2a;
+        --text: #f2f4f7;
+        --muted: #98a2b3;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, rgba(0, 91, 255, 0.12), transparent 55%), var(--bg);
+      color: var(--text);
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 91, 255, 0.12);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--accent); }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .features {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+    }
+    .features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .features li::before {
+      content: "";
+      flex: 0 0 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 12px no-repeat;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .price {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .price-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .number {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin: 0 0 4px;
+      user-select: all;
+    }
+    .bank {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .pay {
+      display: inline-block;
+      width: 100%;
+      padding: 16px 24px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .pay:hover { background: var(--accent-hover); }
+    .pay:active { transform: scale(0.98); }
+    .steps {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 22px 0 0;
+      padding-left: 20px;
+    }
+    .steps li { margin-bottom: 6px; }
+    .divider {
+      border: 0;
+      border-top: 1px solid rgba(152, 162, 179, 0.25);
+      margin: 28px 0;
+    }
+    .delivery h2 {
+      font-size: 19px;
+      margin: 0 0 6px;
+    }
+    .delivery p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .delivery-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .secondary {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(152, 162, 179, 0.4);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .honesty {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .back:hover { color: var(--accent); }
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; border-radius: 22px; }
+      h1 { font-size: 26px; }
+      .delivery-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <span class="badge">Цифровой продукт</span>
+      <h1>Гайд «Как заработать <span>1 ₽</span>»</h1>
+      <p class="lead">12 честных способов добыть ровно рубль: от «попросить у друга» до продажи цифрового продукта. Без крипто-скама и волшебных кнопок.</p>
+
+      <ul class="features">
+        <li>12 разобранных способов с оценкой времени и надёжности</li>
+        <li>Готовые тексты сообщений, которые можно скопировать и отправить</li>
+        <li>Чек-лист на 5 минут и список того, что тратит время впустую</li>
+        <li>HTML-версия для чтения и PDF для печати</li>
+      </ul>
+
+      <div class="price-row">
+        <span class="price">1 ₽</span>
+        <span class="price-note">разовый платёж, без подписок</span>
+      </div>
+
+      <div class="number" id="phoneDisplay"></div>
+      <div class="bank" id="bankName"></div>
+      <button class="pay" id="copyBtn" type="button">Скопировать номер для перевода</button>
+      <ol class="steps">
+        <li>Скопируй номер и переведи 1 ₽ по СБП в своём банке</li>
+        <li>Вернись на эту страницу</li>
+        <li>Открой гайд или скачай PDF</li>
+      </ol>
+
+      <hr class="divider">
+
+      <div class="delivery">
+        <h2>Получить гайд</h2>
+        <p>Оплата на доверии: перевёл 1 ₽ — забирай файлы. Если ещё не перевёл, совесть напомнит.</p>
+        <div class="delivery-actions">
+          <a class="secondary" href="guide.html">Открыть гайд</a>
+          <a class="secondary" href="guide.pdf">Скачать PDF</a>
+        </div>
+        <p class="honesty">Нет PDF или не открывается? Используй HTML-версию — содержимое одинаковое.</p>
+      </div>
+    </section>
+
+    <a class="back" href="index.html">← Страница «Скинься по рублю»</a>
+  </main>
+
+  <script>
+    const PHONE = "+79930774661";
+    const BANK = "Ozon Банк";
+
+    const phoneDisplay = document.getElementById("phoneDisplay");
+    const bankName = document.getElementById("bankName");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function formatPhone(raw) {
+      const digits = raw.replace(/\D/g, "");
+      const local = digits.length === 11 && digits.startsWith("8") ? "7" + digits.slice(1) : digits;
+      if (local.length !== 11 || !local.startsWith("7")) return raw;
+      return "+7 " + local.slice(1, 4) + " " + local.slice(4, 7) + "-" + local.slice(7, 9) + "-" + local.slice(9, 11);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+    }
+
+    phoneDisplay.textContent = formatPhone(PHONE);
+    bankName.textContent = BANK + " · СБП";
+
+    copyBtn.addEventListener("click", async () => {
+      await copyText(PHONE);
+      if (!copyBtn.dataset.label) copyBtn.dataset.label = copyBtn.textContent;
+      copyBtn.textContent = "Номер скопирован";
+      clearTimeout(copyBtn._flashTimer);
+      copyBtn._flashTimer = setTimeout(() => {
+        copyBtn.textContent = copyBtn.dataset.label;
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

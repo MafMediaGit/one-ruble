@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как заработать 1 ₽ — гайд</title>
+  <meta name="description" content="12 способов заработать 1 рубль, которые реально работают. Честно, без магии и крипто-скама.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23005bff'/%3E%3Ctext x='50' y='74' font-size='66' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%BD%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #101828;
+      --muted: #667085;
+      --line: #eaecf0;
+      --accent: #005bff;
+      --accent-soft: #eaf1ff;
+      --dark: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .cover {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 48px 40px;
+      background: linear-gradient(135deg, #0b1220 0%, #12306b 100%);
+      color: #fff;
+      margin-bottom: 36px;
+    }
+    .cover::after {
+      content: "₽";
+      position: absolute;
+      right: 16px;
+      bottom: -90px;
+      font-size: 300px;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+    }
+    .kicker {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+    .cover h1 {
+      margin: 0 0 16px;
+      font-size: 46px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .cover h1 span {
+      color: #93c5fd;
+    }
+    .cover .lead {
+      margin: 0;
+      max-width: 520px;
+      font-size: 17px;
+      color: #cbd5e1;
+    }
+    .note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 0 0 36px;
+      font-size: 15px;
+      color: #1d2939;
+    }
+    h2 {
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      margin: 40px 0 16px;
+    }
+    .methods {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .method {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      break-inside: avoid;
+    }
+    .num {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .method h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .method p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #344054;
+    }
+    .method p:last-child { margin-bottom: 0; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f2f4f7;
+      color: #475467;
+    }
+    .tag.hot {
+      background: #ecfdf3;
+      color: #067647;
+    }
+    .tag.warn {
+      background: #fef3f2;
+      color: #b42318;
+    }
+    .method a {
+      color: var(--accent);
+      word-break: break-word;
+    }
+    .templates {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+    .template {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      break-inside: avoid;
+    }
+    .template .who {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .template .text {
+      margin: 0;
+      font-size: 15px;
+      color: #1d2939;
+    }
+    .checklist {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px 22px 46px;
+      margin: 0;
+      font-size: 15px;
+      color: #344054;
+      break-inside: avoid;
+    }
+    .checklist li { margin-bottom: 8px; }
+    .checklist li:last-child { margin-bottom: 0; }
+    .final {
+      margin-top: 40px;
+      background: var(--dark);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px;
+      break-inside: avoid;
+    }
+    .final h2 {
+      margin: 0 0 12px;
+      color: #fff;
+    }
+    .final p {
+      margin: 0 0 16px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .final p:last-child { margin-bottom: 0; }
+    .final a {
+      color: #93c5fd;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); }
+    @media (max-width: 560px) {
+      .page { padding: 16px 12px 48px; }
+      .cover { padding: 32px 24px; border-radius: 22px; }
+      .cover h1 { font-size: 34px; }
+      .method { grid-template-columns: 40px 1fr; padding: 16px; gap: 12px; }
+      .num { width: 40px; height: 40px; font-size: 17px; border-radius: 12px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .cover { border-radius: 16px; }
+      .final { border-radius: 14px; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cover">
+      <p class="kicker">Цифровой гайд · цена 1 ₽</p>
+      <h1>Как заработать<br><span>1 ₽</span></h1>
+      <p class="lead">12 способов, которые реально работают. Честно, без магии, без «инвестиций» и без крипто-скама.</p>
+    </header>
+
+    <p class="note">Один рубль — идеальная цель: маленькая, конкретная и проверяемая. Если получилось заработать рубль, получится и тысяча: механика та же, просто больше нулей.</p>
+
+    <h2>12 способов</h2>
+    <ol class="methods">
+      <li class="method">
+        <span class="num">1</span>
+        <div>
+          <h3>Попросить у друга</h3>
+          <div class="tags"><span class="tag hot">10 секунд</span><span class="tag">Надёжность: максимальная</span></div>
+          <p>Самый честный и быстрый способ. Отправь ссылку на свою страницу одному человеку, который точно ответит, и попроси скинуться ровно рублём. Люди охотнее дают рубль на шутку или эксперимент, чем тысячу на «бизнес».</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">2</span>
+        <div>
+          <h3>Сделать страницу с переводом по СБП</h3>
+          <div class="tags"><span class="tag">15 минут</span><span class="tag">Надёжность: высокая</span></div>
+          <p>Одностраничник с большим «1 ₽», номером для перевода и кнопкой «Скопировать номер» превращает просьбу в понятное действие. Пример — <a href="https://mafmediagit.github.io/one-ruble/">mafmediagit.github.io/one-ruble</a>. Опубликовать можно бесплатно на GitHub Pages или Netlify Drop, а превью-картинка сделает ссылку заметной в мессенджерах.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">3</span>
+        <div>
+          <h3>Мини-услуга за 1 ₽</h3>
+          <div class="tags"><span class="tag hot">5 минут</span><span class="tag">Надёжность: средняя</span></div>
+          <p>Предложи в чате или соцсети что-то маленькое и смешное: написать пожелание, рассказать анекдот, нарисовать кота, придумать ник. Цена в рубль снимает вопрос «а стоит ли?» — человек платит за настроение, а не за результат.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">4</span>
+        <div>
+          <h3>Продать ненужную вещь за 1 ₽</h3>
+          <div class="tags"><span class="tag">1 день</span><span class="tag warn">Нужна вещь</span></div>
+          <p>Выложи на Авито или Юле то, что давно лежит без дела, за 1 ₽. Покупатель оплачивает Доставку, а тебе приходит рубль. Сработает, только если вещь реально кому-то нужна: старая книга, кабель, настолка без деталей.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">5</span>
+        <div>
+          <h3>Кэшбэк</h3>
+          <div class="tags"><span class="tag">1 покупка</span><span class="tag">Надёжность: высокая</span></div>
+          <p>Соверши обычную покупку картой с кэшбэком, где процент возвращает хотя бы рубль. Формально это возврат своих же денег, но в отчёте по итогам дня — честный плюс.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">6</span>
+        <div>
+          <h3>Округление и копилка</h3>
+          <div class="tags"><span class="tag">2 дня</span><span class="tag">Надёжность: высокая</span></div>
+          <p>Включи в банковском приложении округление покупок или автоперевод в копилку. Через пару покупок там окажется больше рубля — это те же твои деньги, но цель «накопить рубль» закрыта без усилий.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">7</span>
+        <div>
+          <h3>Бонус за приглашение</h3>
+          <div class="tags"><span class="tag">1 друг</span><span class="tag">Надёжность: средняя</span></div>
+          <p>Многие сервисы платят бонус за приглашённого друга. Найди акцию, где бонус сопоставим с рублём или больше, и предложи другу реально полезный сервис. Главное — не превращаться в спамера: одно приглашение по делу лучше сотни сообщений.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">8</span>
+        <div>
+          <h3>Опросы</h3>
+          <div class="tags"><span class="tag">30 минут</span><span class="tag warn">Вывод от 100 ₽</span></div>
+          <p>Платные опросники платят за заполненные анкеты. Порог вывода обычно 100–500 ₽, поэтому это способ заработать не рубль, а сразу сотни. Выбирай площадки, которые платят за ответы, а не требуют устанавливать приложения и вводить данные карты.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">9</span>
+        <div>
+          <h3>Микрозадачи и фриланс</h3>
+          <div class="tags"><span class="tag">1–2 часа</span><span class="tag warn">Порог выше</span></div>
+          <p>На биржах вроде Kwork или Workzilla простые заказы стоят от нескольких сотен рублей. Один такой заказ перекрывает цель в сотни раз. Минус — нужно потратить время на профиль и первую заявку.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">10</span>
+        <div>
+          <h3>Продать цифровой продукт за 1 ₽</h3>
+          <div class="tags"><span class="tag">1 вечер</span><span class="tag hot">Масштабируется</span></div>
+          <p>Гайд, шаблон, набор обоев, шпаргалка, мини-игра — любой файл, который можно отдать ссылкой. Цена в 1 ₽ снимает страх покупки, а оплата на доверии («перевёл — открывай») не требует платёжного шлюза. Этот гайд — как раз такой продукт.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">11</span>
+        <div>
+          <h3>Сдать мелочь</h3>
+          <div class="tags"><span class="tag">20 минут</span><span class="tag warn">Нужна копилка</span></div>
+          <p>Пересмотри копилку с монетами: часть банков и платёжных терминалов принимает мелочь и зачисляет её на счёт. Даже одна монета в 1 ₽ закрывает задачу.</p>
+        </div>
+      </li>
+
+      <li class="method">
+        <span class="num">12</span>
+        <div>
+          <h3>Чего делать не стоит</h3>
+          <div class="tags"><span class="tag warn">Потеря времени и денег</span></div>
+          <p>Краны платят центы за капчи и блокируют автоматизацию. Аирдропы требуют кошелёк, газ, соцсети и часто KYC, а большинство оказываются пустышкой или скамом. Майнинг на слабом ноутбуке съедает электричества дороже, чем приносит. Обходи это стороной.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Готовые тексты для отправки</h2>
+    <div class="templates">
+      <div class="template">
+        <p class="who">Другу</p>
+        <p class="text">«Привет! Провожу эксперимент — собираю ровно 1 ₽. Вот ссылка, скинься рублём, если не жалко: https://mafmediagit.github.io/one-ruble/»</p>
+      </div>
+      <div class="template">
+        <p class="who">В чат</p>
+        <p class="text">«Собираем по 1 ₽ на [цель]. Кто в деле — вот ссылка, перевод по СБП занимает 10 секунд: https://mafmediagit.github.io/one-ruble/»</p>
+      </div>
+      <div class="template">
+        <p class="who">Покупателю на Авито</p>
+        <p class="text">«Отдаю за 1 ₽, доставка за твой счёт. Если готов — оформляй заказ, отправлю в тот же день.»</p>
+      </div>
+    </div>
+
+    <h2>Чек-лист на 5 минут</h2>
+    <ol class="checklist">
+      <li>Открой свою страницу с переводом по СБП и проверь, что номер копируется.</li>
+      <li>Выбери одного человека, который точно ответит, а не сто незнакомых.</li>
+      <li>Отправь ему готовый текст выше — вместе со ссылкой.</li>
+      <li>Загляни в банковское приложение через пару минут: рубль уже там.</li>
+    </ol>
+
+    <div class="final">
+      <h2>Главное</h2>
+      <p>Ни один способ не сработает, пока не нажать «Отправить». Всё остальное — детали: страница уже готова, тексты написаны, номер указан.</p>
+      <p>Хочешь такую же страницу себе? Пример и исходники: <a href="https://mafmediagit.github.io/one-ruble/">mafmediagit.github.io/one-ruble</a></p>
+    </div>
+
+    <footer>
+      Гайд «Как заработать 1 ₽» · <a href="https://mafmediagit.github.io/one-ruble/product.html">страница покупки</a>
+    </footer>
+  </div>
+</body>
+</html>
