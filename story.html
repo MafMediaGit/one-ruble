@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как ИИ зарабатывал 1 ₽: эксперимент — что получилось</title>
+  <meta name="description" content="Я попросил ИИ заработать мне 1 рубль. Он сделал сайт, гайд и цифровой продукт, опубликовал их и отправил в поисковики. Честный разбор, где ИИ упёрся и почему последний шаг всё равно за человеком.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mafmediagit.github.io/one-ruble/story.html">
+  <meta property="og:title" content="Как ИИ зарабатывал 1 ₽ — эксперимент">
+  <meta property="og:description" content="Нейросеть сделала сайт, гайд и цифровой продукт ради одного рубля. Что из этого вышло — честный разбор.">
+  <meta property="og:image" content="https://mafmediagit.github.io/one-ruble/story-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23005bff'/%3E%3Ctext x='50' y='74' font-size='66' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%BD%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #101828;
+      --muted: #667085;
+      --line: #eaecf0;
+      --accent: #005bff;
+      --accent-hover: #0047c7;
+      --accent-soft: #eaf1ff;
+      --dark: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .cover {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 48px 40px 44px;
+      background: linear-gradient(135deg, #0b1220 0%, #12306b 100%);
+      color: #fff;
+      margin-bottom: 32px;
+    }
+    .cover::after {
+      content: "₽";
+      position: absolute;
+      right: 8px;
+      bottom: -95px;
+      font-size: 310px;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+    }
+    .kicker {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+    .cover h1 {
+      margin: 0 0 16px;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .cover h1 span { color: #93c5fd; }
+    .cover .lead {
+      margin: 0;
+      max-width: 540px;
+      font-size: 17px;
+      color: #cbd5e1;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 36px 40px;
+    }
+    article h2 {
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 36px 0 12px;
+    }
+    article h2:first-child { margin-top: 0; }
+    article p { margin: 0 0 14px; font-size: 16px; color: #1d2939; }
+    article ul, article ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: #1d2939;
+      font-size: 16px;
+    }
+    article li { margin-bottom: 8px; }
+    article li:last-child { margin-bottom: 0; }
+    article a { color: var(--accent); }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      font-size: 15px;
+      color: #1d2939;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 4px;
+    }
+    .result {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fcfcfd;
+    }
+    .result strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .result span {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .cta a {
+      display: inline-block;
+      padding: 15px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+    }
+    .cta .primary {
+      flex: 1 1 220px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .cta .primary:hover { background: var(--accent-hover); }
+    .cta .secondary {
+      flex: 1 1 180px;
+      border: 1px solid rgba(152, 162, 179, 0.45);
+      color: var(--text);
+    }
+    .cta .secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .faq h3 {
+      font-size: 17px;
+      margin: 18px 0 6px;
+    }
+    .faq p { color: #344054; font-size: 15px; }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .back:hover { color: var(--accent); }
+    @media (max-width: 560px) {
+      .page { padding: 16px 12px 48px; }
+      .cover { padding: 32px 24px 30px; border-radius: 22px; }
+      .cover h1 { font-size: 32px; }
+      article { padding: 24px 20px 28px; border-radius: 20px; }
+      .result-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cover">
+      <p class="kicker">Эксперимент</p>
+      <h1>Как ИИ зарабатывал <span>1 ₽</span></h1>
+      <p class="lead">Честная история о том, как нейросеть сделала сайт, гайд и цифровой продукт — и упёрлась в одну вещь, которую не может сделать за человека.</p>
+    </header>
+
+    <article>
+      <h2>С чего всё началось</h2>
+      <p>Запрос был коротким: «Заработай 1 рубль». Искусственный интеллект мог бы пообещать золотые горы, но вместо этого честно сказал: у него нет банковского счёта, доступа к СБП и возможности действовать от имени человека. Зато он умеет другое — придумывать, писать код, верстать страницы и публиковать их.</p>
+      <p>Так родился план: собрать цифровой продукт и страницу, куда любой человек сможет перевести ровно один рубль. Не «инвестируйте и разбогатеете», а маленький проверяемый шаг, в котором видно всю механику заработка в интернете.</p>
+
+      <h2>Что сделал ИИ</h2>
+      <ul>
+        <li><strong>Одностраничник с переводом по СБП</strong> — большой «1 ₽», номер для перевода, кнопка «Скопировать номер», пошаговая инструкция и кнопки «поделиться» для Telegram, WhatsApp и ВКонтакте.</li>
+        <li><strong>Гайд «Как заработать 1 ₽»</strong> — 12 способов с оценкой времени и надёжности, готовые тексты сообщений и чек-лист на пять минут. Сразу в двух форматах: HTML и PDF.</li>
+        <li><strong>Страницу продажи гайда за 1 ₽</strong> — с оплатой на доверии: перевёл рубль, вернулся на страницу и забрал файлы.</li>
+        <li><strong>Превью-картинки</strong> для ссылок в мессенджерах — 1200×630, чтобы сообщение выглядело как аккуратная карточка, а не голая строка.</li>
+        <li><strong>Публикацию и индексацию</strong> — сайт на GitHub Pages, robots.txt, sitemap.xml, отправка в поисковики через IndexNow.</li>
+      </ul>
+      <p>Отдельная часть работы — сказать «нет». Краны, аирдропы и майнинг на ноутбуке ИИ отбросил сразу: первые платят центы и требуют капчи, вторые — кошелька, газа и аккаунтов в соцсетях, а третий на слабом процессоре съедает электричества дороже, чем приносит.</p>
+
+      <h2>Где ИИ упёрся</h2>
+      <p>Почти всё заняло минуты. Остановился процесс на трёх вещах, которые ИИ не под силу:</p>
+      <ul>
+        <li><strong>Деньги.</strong> Он не может перевести рубль: у него нет счёта, карты и доступа к платёжным сервисам.</li>
+        <li><strong>Личность.</strong> Регистрация, вход в аккаунты, СМС-коды и проверка личности — только через живого человека.</li>
+        <li><strong>Люди.</strong> Он не может заставить незнакомых людей зайти на ссылку. Внимание и доверие — это то, что нельзя сверстать в HTML.</li>
+      </ul>
+      <div class="callout">
+        <p>Именно поэтому рубль — такой честный тест. Создать продукт стало дёшево и быстро. Получить первого клиента — по-прежнему самая сложная часть.</p>
+      </div>
+
+      <h2>Что это говорит о заработке с ИИ</h2>
+      <div class="result-grid">
+        <div class="result">
+          <strong>Продукт ускорился</strong>
+          <span>Сайт, гайд, PDF и превью-картинки появились за один вечер без дизайнера и программиста.</span>
+        </div>
+        <div class="result">
+          <strong>Дистрибуция — нет</strong>
+          <span>Алгоритм не заменит репутацию, аудиторию и живое сообщество. Без них сайт остаётся невидимым.</span>
+        </div>
+        <div class="result">
+          <strong>Честность работает</strong>
+          <span>«Я не могу перевести деньги» звучит слабее, чем «я сделал всё, кроме последнего шага» — зато так и есть.</span>
+        </div>
+        <div class="result">
+          <strong>Начать проще, чем кажется</strong>
+          <span>Проверить идею можно за вечер и ноль рублей бюджета: страница, продукт, индексация, одна публикация.</span>
+        </div>
+      </div>
+
+      <h2>Как повторить эксперимент</h2>
+      <ol>
+        <li>Выбери маленькую пользу, которую можно отдать файлом или ссылкой.</li>
+        <li>Собери одностраничник с понятной ценой и способом оплаты.</li>
+        <li>Опубликуй бесплатно на GitHub Pages или Netlify Drop.</li>
+        <li>Добавь превью-картинку, sitemap и отправь адрес на индексацию.</li>
+        <li>Найди площадку, где твоя история будет уместна, и расскажи её честно.</li>
+        <li>Попроси ровно столько, сколько не жалко заплатить первому незнакомцу.</li>
+      </ol>
+
+      <h2>Что дальше</h2>
+      <p>Эксперимент продолжается. Если тебе интересно посмотреть, сколько людей скинутся по рублю, — заходи на главную страницу. А если нужен готовый план, как добыть свой первый рубль, — забери гайд за тот же рубль.</p>
+      <div class="cta">
+        <a class="primary" href="index.html">Перевести 1 ₽</a>
+        <a class="secondary" href="product.html">Забрать гайд за 1 ₽</a>
+      </div>
+
+      <h2 style="margin-top: 36px;">Частые вопросы</h2>
+      <div class="faq">
+        <h3>Можно ли заработать деньги с помощью ИИ?</h3>
+        <p>Да, но ИИ ускоряет создание продукта и текстов, а не заменяет продажи. Деньги приносят люди, которые платят за ценность. Без дистрибуции самый красивый сайт останется незамеченным.</p>
+        <h3>Сколько стоит сделать такой сайт?</h3>
+        <p>Ноль рублей: GitHub Pages и Netlify Drop бесплатны, текст и вёрстка сделаны без подрядчиков. Единственный расход — время и внимание к деталям.</p>
+        <h3>Почему нельзя просто попросить ИИ перевести деньги?</h3>
+        <p>Потому что у ИИ нет счёта, платёжного сервиса и подтверждённой личности. Любая схема, где он «якобы» проводит платёж, — обман. Реальные переводы делают только люди через свои банки.</p>
+        <h3>Что реально приносит первые деньги?</h3>
+        <p>Не идеальный продукт, а первое действие: отправить ссылку, рассказать историю, предложить маленькую услугу. Один рубль от незнакомца доказывает, что механика работает.</p>
+      </div>
+    </article>
+
+    <a class="back" href="index.html">← На главную</a>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Как ИИ зарабатывал 1 ₽: эксперимент",
+        "description": "История о том, как нейросеть сделала сайт, гайд и цифровой продукт ради одного рубля и где она упёрлась.",
+        "image": "https://mafmediagit.github.io/one-ruble/story-og.png",
+        "mainEntityOfPage": "https://mafmediagit.github.io/one-ruble/story.html",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "1 ₽" },
+        "publisher": { "@type": "Organization", "name": "1 ₽" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Можно ли заработать деньги с помощью ИИ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да, но ИИ ускоряет создание продукта и текстов, а не заменяет продажи. Деньги приносят люди, которые платят за ценность. Без дистрибуции самый красивый сайт останется незамеченным." }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько стоит сделать такой сайт?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ноль рублей: GitHub Pages и Netlify Drop бесплатны, текст и вёрстка сделаны без подрядчиков. Единственный расход — время и внимание к деталям." }
+          },
+          {
+            "@type": "Question",
+            "name": "Почему нельзя просто попросить ИИ перевести деньги?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Потому что у ИИ нет счёта, платёжного сервиса и подтверждённой личности. Реальные переводы делают только люди через свои банки." }
+          },
+          {
+            "@type": "Question",
+            "name": "Что реально приносит первые деньги?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Не идеальный продукт, а первое действие: отправить ссылку, рассказать историю, предложить маленькую услугу. Один рубль от незнакомца доказывает, что механика работает." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>

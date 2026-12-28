@@ -1,6 +1,7 @@
 # 1 рубль
 
 - Главная страница «Перевести 1 ₽ по СБП»: https://mafmediagit.github.io/one-ruble/
+- История эксперимента: https://mafmediagit.github.io/one-ruble/story.html
 - Цифровой продукт — гайд «Как заработать 1 ₽»: https://mafmediagit.github.io/one-ruble/product.html
 - Гайд в HTML: `guide.html`, PDF: `guide.pdf` (сгенерирован из `guide.html` через Chrome headless).
 
