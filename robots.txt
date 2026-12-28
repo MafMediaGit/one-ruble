@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mafmediagit.github.io/one-ruble/sitemap.xml
