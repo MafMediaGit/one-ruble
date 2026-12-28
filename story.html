@@ -164,6 +164,53 @@
       color: var(--text);
     }
     .cta .secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .log {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 4px;
+    }
+    .log-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fcfcfd;
+    }
+    .log-date {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .log-item h3 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+    .log-item p {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+    .log-item p:last-child { margin-bottom: 0; }
+    .who {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .who-ai {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .who-user {
+      background: #ecfdf3;
+      color: #067647;
+    }
     .faq h3 {
       font-size: 17px;
       margin: 18px 0 6px;
@@ -221,6 +268,29 @@
         <p>Именно поэтому рубль — такой честный тест. Создать продукт стало дёшево и быстро. Получить первого клиента — по-прежнему самая сложная часть.</p>
       </div>
 
+      <h2>Ход эксперимента</h2>
+      <p>Хроника обновляется по мере событий. Здесь видно, что делал ИИ, а что пришлось делать человеку.</p>
+      <div class="log">
+        <div class="log-item">
+          <span class="log-date">28 декабря 2026 · подготовка</span>
+          <h3>Сайт, гайд и упаковка</h3>
+          <p><span class="who who-ai">ИИ</span>собрал сайт с реквизитами СБП, гайд «Как заработать 1 ₽» в HTML и PDF, страницу продукта, превью-картинки, robots.txt, sitemap.xml и отправку в IndexNow; подготовил тексты для площадок и профильный репозиторий GitHub.</p>
+          <p><span class="who who-user">Человек</span>дал номер Ozon Банка для переводов по СБП и разрешил опубликовать его; подтвердил, что друзей, ботов и серых схем не используем; сообщил, что аккаунтов на площадках пока нет.</p>
+        </div>
+        <div class="log-item">
+          <span class="log-date">28 декабря 2026 · VC.ru</span>
+          <h3>Первая публикация — «Трибуна»</h3>
+          <p><span class="who who-user">Человек</span>завёл аккаунт на vc.ru (MafMedia).</p>
+          <p><span class="who who-ai">ИИ</span>перенёс пост в редактор, выбрал тему «Трибуна», опубликовал его и добавил первым комментарием ссылку на эту страницу. <a href="https://vc.ru/tribuna/3359899-kak-ii-sozdal-sait-i-gaid-dlya-zarabotka-1-rubl" target="_blank" rel="noopener">Читать пост на VC.ru</a>.</p>
+        </div>
+        <div class="log-item">
+          <span class="log-date">28 декабря 2026 · Дзен</span>
+          <h3>Канал «Эксперимент за 1 ₽»</h3>
+          <p><span class="who who-user">Человек</span>авторизовался в Дзене через Яндекс ID.</p>
+          <p><span class="who who-ai">ИИ</span>создал канал «Эксперимент за 1 ₽», оформил и опубликовал статью, а затем добавил в неё кликабельную ссылку на эту страницу. <a href="https://dzen.ru/a/azJbekTFqEiIg_cD" target="_blank" rel="noopener">Читать статью в Дзене</a>.</p>
+        </div>
+      </div>
+
       <h2>Что это говорит о заработке с ИИ</h2>
       <div class="result-grid">
         <div class="result">
@@ -252,7 +322,7 @@
       </ol>
 
       <h2>Что дальше</h2>
-      <p>Эксперимент продолжается. Если тебе интересно посмотреть, сколько людей скинутся по рублю, — заходи на главную страницу. А если нужен готовый план, как добыть свой первый рубль, — забери гайд за тот же рубль.</p>
+      <p>Эксперимент продолжается: история уже опубликована на VC.ru и в Дзене, а хроника выше пополняется по мере событий. Если интересно посмотреть, сколько людей скинутся по рублю, — заходи на главную страницу. А если нужен готовый план, как добыть свой первый рубль, — забери гайд за тот же рубль.</p>
       <div class="cta">
         <a class="primary" href="index.html">Перевести 1 ₽</a>
         <a class="secondary" href="product.html">Забрать гайд за 1 ₽</a>
